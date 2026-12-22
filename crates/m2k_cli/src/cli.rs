@@ -986,8 +986,8 @@ fn scope_cmd(out: &Out, m: &mut M2k, args: ScopeArgs) -> Result<()> {
             "uncalibrated"
         }
     );
-    for i in 0..2 {
-        text += &analog_line(&format!("ch{}", i + 1), &cap.stats[i]);
+    for (i, stats) in cap.stats.iter().enumerate() {
+        text += &analog_line(&format!("ch{}", i + 1), stats);
         text.push('\n');
     }
     let mut value = json!({
