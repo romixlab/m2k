@@ -9,7 +9,7 @@ default:
 # only the workspace crates changed against main and the crates that depend on them, what to run before
 # marking work ready for review.
 test *flags:
-    {{ if flags == "--changed" { "changedtests run" } else { just_executable() + " test-all " + flags } }}
+    {{ if flags == "--changed" { "if command -v changedtests >/dev/null; then changedtests run; else " + just_executable() + " test-all; fi" } else { just_executable() + " test-all " + flags } }}
 
 # Tests of the workspace (the emulator; device tests need the M2K) and the Python smoke test
 test-all: test-py
@@ -33,7 +33,7 @@ install:
 
 # Bring this PC up to main: pull, install, check --version against main
 deploy:
-    if command -v tpm >/dev/null; then tpm repos pull m2k; else git pull --ff-only; fi
+    git pull --ff-only
     just install
     m2k --version | grep -q "($(git rev-parse --short HEAD)" || { echo "m2k --version does not show $(git rev-parse --short HEAD)"; m2k --version; exit 1; }
     m2k --version
