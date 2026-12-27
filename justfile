@@ -25,11 +25,10 @@ lint:
     cargo fmt --all --check
     cargo clippy --workspace --all-targets -- -D warnings
 
-# With tpm on PATH: tpm install (kept-releases stack, one copy on PATH); otherwise: cargo install
 # Build and install m2k on this PC; completion: source <(COMPLETE=bash m2k)
 install:
     cargo build --profile deploy --locked -p m2k_cli
-    if command -v tpm >/dev/null; then tpm install target/deploy/m2k; else cargo install --locked --path crates/m2k_cli; fi
+    cargo install --locked --path crates/m2k_cli
 
 # Bring this PC up to main: pull, install, check --version against main
 deploy:
